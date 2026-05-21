@@ -1,9 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
 });
+
+const ROLES = [
+  "Full Stack Developer",
+  "Backend Engineer",
+  "Cloud Tinkerer",
+  "Mobile App Builder",
+  "Fresh Graduate, 2026",
+];
+
+const PROJECT_FILTERS = ["All", "Client", "Thesis", "Live"] as const;
+type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 
 const NAV = [
   { id: "about", label: "About" },
@@ -58,6 +69,62 @@ const EDUCATION = [
 function Portfolio() {
   const [active, setActive] = useState("about");
   const [time, setTime] = useState("");
+  const [roleText, setRoleText] = useState("");
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All");
+  const [scrollPct, setScrollPct] = useState(0);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+
+  // Typewriter for rotating roles
+  useEffect(() => {
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const loop = () => {
+      const current = ROLES[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        setRoleText(current.slice(0, charIdx));
+        if (charIdx === current.length) {
+          deleting = true;
+          timer = setTimeout(loop, 1600);
+          return;
+        }
+      } else {
+        charIdx--;
+        setRoleText(current.slice(0, charIdx));
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % ROLES.length;
+        }
+      }
+      timer = setTimeout(loop, deleting ? 35 : 75);
+    };
+    loop();
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Mouse-follow spotlight
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!spotlightRef.current) return;
+      spotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, oklch(0.86 0.22 140 / 0.08), transparent 40%)`;
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+
+  // Scroll progress
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      setScrollPct(Number.isFinite(pct) ? pct : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const tick = () =>
@@ -89,8 +156,28 @@ function Portfolio() {
     return () => obs.disconnect();
   }, []);
 
+  const filteredProjects = useMemo(
+    () => (projectFilter === "All" ? PROJECTS : PROJECTS.filter((p) => p.tag === projectFilter)),
+    [projectFilter],
+  );
+
   return (
     <main className="relative min-h-screen text-foreground">
+      {/* Mouse spotlight */}
+      <div
+        ref={spotlightRef}
+        className="pointer-events-none fixed inset-0 z-30 transition-opacity"
+        aria-hidden
+      />
+
+      {/* Scroll progress bar */}
+      <div className="fixed left-0 top-0 z-[60] h-0.5 w-full bg-transparent">
+        <div
+          className="h-full bg-primary shadow-glow transition-[width] duration-100"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
+
       {/* Top nav */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -135,6 +222,10 @@ function Portfolio() {
               <br />
               Ranchez <span className="text-primary text-glow">Jr.</span>
             </h1>
+            <p className="mt-5 font-mono text-base text-foreground md:text-lg">
+              <span className="text-primary">&gt;</span> {roleText}
+              <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse bg-primary align-middle" />
+            </p>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               Fresh-grad <span className="text-foreground">Full Stack Developer</span> from
               Muntinlupa. I build backend services, REST APIs, and responsive web & mobile apps
@@ -264,11 +355,47 @@ function Portfolio() {
 
       {/* Projects */}
       <Section id="projects" index="04" title="Projects">
-        <div className="grid gap-5 md:grid-cols-2">
-          {PROJECTS.map((p) => (
+        {/* Project filter sub-nav */}
+        <div className="mb-8 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 p-2">
+          <span className="px-2 font-mono text-xs text-muted-foreground">
+            <span className="text-primary">$</span> filter --tag
+          </span>
+          {PROJECT_FILTERS.map((f) => {
+            const count =
+              f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.tag === f).length;
+            const isActive = projectFilter === f;
+            return (
+              <button
+                key={f}
+                onClick={() => setProjectFilter(f)}
+                className={`group relative rounded-md px-3 py-1.5 font-mono text-xs transition-all ${
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-glow"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                {f}
+                <span
+                  className={`ml-1.5 rounded px-1 text-[10px] ${
+                    isActive ? "bg-primary-foreground/20" : "bg-background/60"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+          <span className="ml-auto hidden font-mono text-xs text-muted-foreground sm:inline">
+            {filteredProjects.length} result{filteredProjects.length === 1 ? "" : "s"}
+          </span>
+        </div>
+
+        <div key={projectFilter} className="grid animate-fade-in gap-5 md:grid-cols-2">
+          {filteredProjects.map((p, i) => (
             <article
               key={p.name}
-              className="group relative overflow-hidden rounded-lg border border-border bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow"
+              style={{ animationDelay: `${i * 80}ms` }}
+              className="group relative overflow-hidden rounded-lg border border-border bg-surface/40 p-6 opacity-0 [animation-fill-mode:forwards] animate-fade-in transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow"
             >
               <div className="mb-4 flex items-center justify-between">
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-primary">
@@ -292,6 +419,11 @@ function Portfolio() {
               )}
             </article>
           ))}
+          {filteredProjects.length === 0 && (
+            <p className="col-span-full rounded-lg border border-dashed border-border p-8 text-center font-mono text-sm text-muted-foreground">
+              // no projects matched this filter yet
+            </p>
+          )}
         </div>
       </Section>
 
