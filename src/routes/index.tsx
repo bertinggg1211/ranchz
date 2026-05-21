@@ -355,11 +355,47 @@ function Portfolio() {
 
       {/* Projects */}
       <Section id="projects" index="04" title="Projects">
-        <div className="grid gap-5 md:grid-cols-2">
-          {PROJECTS.map((p) => (
+        {/* Project filter sub-nav */}
+        <div className="mb-8 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 p-2">
+          <span className="px-2 font-mono text-xs text-muted-foreground">
+            <span className="text-primary">$</span> filter --tag
+          </span>
+          {PROJECT_FILTERS.map((f) => {
+            const count =
+              f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.tag === f).length;
+            const isActive = projectFilter === f;
+            return (
+              <button
+                key={f}
+                onClick={() => setProjectFilter(f)}
+                className={`group relative rounded-md px-3 py-1.5 font-mono text-xs transition-all ${
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-glow"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                {f}
+                <span
+                  className={`ml-1.5 rounded px-1 text-[10px] ${
+                    isActive ? "bg-primary-foreground/20" : "bg-background/60"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+          <span className="ml-auto hidden font-mono text-xs text-muted-foreground sm:inline">
+            {filteredProjects.length} result{filteredProjects.length === 1 ? "" : "s"}
+          </span>
+        </div>
+
+        <div key={projectFilter} className="grid animate-fade-in gap-5 md:grid-cols-2">
+          {filteredProjects.map((p, i) => (
             <article
               key={p.name}
-              className="group relative overflow-hidden rounded-lg border border-border bg-surface/40 p-6 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow"
+              style={{ animationDelay: `${i * 80}ms` }}
+              className="group relative overflow-hidden rounded-lg border border-border bg-surface/40 p-6 opacity-0 [animation-fill-mode:forwards] animate-fade-in transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-glow"
             >
               <div className="mb-4 flex items-center justify-between">
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-xs text-primary">
@@ -383,6 +419,11 @@ function Portfolio() {
               )}
             </article>
           ))}
+          {filteredProjects.length === 0 && (
+            <p className="col-span-full rounded-lg border border-dashed border-border p-8 text-center font-mono text-sm text-muted-foreground">
+              // no projects matched this filter yet
+            </p>
+          )}
         </div>
       </Section>
 
