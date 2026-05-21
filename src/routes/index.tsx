@@ -69,6 +69,62 @@ const EDUCATION = [
 function Portfolio() {
   const [active, setActive] = useState("about");
   const [time, setTime] = useState("");
+  const [roleText, setRoleText] = useState("");
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All");
+  const [scrollPct, setScrollPct] = useState(0);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+
+  // Typewriter for rotating roles
+  useEffect(() => {
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const loop = () => {
+      const current = ROLES[roleIdx];
+      if (!deleting) {
+        charIdx++;
+        setRoleText(current.slice(0, charIdx));
+        if (charIdx === current.length) {
+          deleting = true;
+          timer = setTimeout(loop, 1600);
+          return;
+        }
+      } else {
+        charIdx--;
+        setRoleText(current.slice(0, charIdx));
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % ROLES.length;
+        }
+      }
+      timer = setTimeout(loop, deleting ? 35 : 75);
+    };
+    loop();
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Mouse-follow spotlight
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      if (!spotlightRef.current) return;
+      spotlightRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, oklch(0.86 0.22 140 / 0.08), transparent 40%)`;
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+
+  // Scroll progress
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      setScrollPct(Number.isFinite(pct) ? pct : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const tick = () =>
