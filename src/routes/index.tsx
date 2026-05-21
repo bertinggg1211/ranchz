@@ -1,9 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
 });
+
+const ROLES = [
+  "Full Stack Developer",
+  "Backend Engineer",
+  "Cloud Tinkerer",
+  "Mobile App Builder",
+  "Fresh Graduate, 2026",
+];
+
+const PROJECT_FILTERS = ["All", "Client", "Thesis", "Live"] as const;
+type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 
 const NAV = [
   { id: "about", label: "About" },
