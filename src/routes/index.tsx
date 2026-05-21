@@ -222,6 +222,10 @@ function Portfolio() {
               <br />
               Ranchez <span className="text-primary text-glow">Jr.</span>
             </h1>
+            <p className="mt-5 font-mono text-base text-foreground md:text-lg">
+              <span className="text-primary">&gt;</span> {roleText}
+              <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse bg-primary align-middle" />
+            </p>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
               Fresh-grad <span className="text-foreground">Full Stack Developer</span> from
               Muntinlupa. I build backend services, REST APIs, and responsive web & mobile apps
