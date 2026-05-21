@@ -156,8 +156,28 @@ function Portfolio() {
     return () => obs.disconnect();
   }, []);
 
+  const filteredProjects = useMemo(
+    () => (projectFilter === "All" ? PROJECTS : PROJECTS.filter((p) => p.tag === projectFilter)),
+    [projectFilter],
+  );
+
   return (
     <main className="relative min-h-screen text-foreground">
+      {/* Mouse spotlight */}
+      <div
+        ref={spotlightRef}
+        className="pointer-events-none fixed inset-0 z-30 transition-opacity"
+        aria-hidden
+      />
+
+      {/* Scroll progress bar */}
+      <div className="fixed left-0 top-0 z-[60] h-0.5 w-full bg-transparent">
+        <div
+          className="h-full bg-primary shadow-glow transition-[width] duration-100"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
+
       {/* Top nav */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
