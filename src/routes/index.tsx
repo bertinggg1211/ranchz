@@ -349,8 +349,37 @@ function Portfolio() {
         </div>
       </Section>
 
+      {/* Tech Stack — Logos marquee */}
+      <Section id="stack" index="03" title="Tech I use">
+        <p className="mb-8 max-w-2xl text-muted-foreground">
+          A living wall of the languages, frameworks, and tools I actually reach for. Hover any
+          logo to see what it is — they slide on their own, but you can hover to pause.
+        </p>
+        <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-pop">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent" />
+          <div className="flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused]">
+            {[...LOGOS, ...LOGOS].map((logo, i) => (
+              <div
+                key={`${logo.slug}-${i}`}
+                title={logo.name}
+                className="group/logo flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background p-3 transition-transform hover:-translate-y-1 hover:shadow-pop-sm"
+              >
+                <img
+                  src={`https://cdn.simpleicons.org/${logo.slug}`}
+                  alt={logo.name}
+                  className="h-10 w-10 transition-transform group-hover/logo:scale-110"
+                  loading="lazy"
+                />
+                <span className="font-mono text-[10px] text-muted-foreground">{logo.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       {/* Experience */}
-      <Section id="experience" index="03" title="Experience">
+      <Section id="experience" index="04" title="Experience">
         <div className="relative border-l border-border pl-6 md:pl-10">
           <div className="absolute -left-1.5 top-2 h-3 w-3 rounded-full bg-primary shadow-glow" />
           <div className="rounded-lg border border-border bg-surface/40 p-6 md:p-8">
