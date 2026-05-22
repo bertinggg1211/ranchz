@@ -486,22 +486,27 @@ function Portfolio() {
       </Section>
 
       {/* Education */}
-      <Section id="education" index="06" title="Education & Certificates">
-        <div className="grid gap-4 md:grid-cols-2">
-          {EDUCATION.map((e) => (
-            <div
-              key={e.name}
-              className="flex items-start gap-4 rounded-lg border border-border bg-surface/40 p-5"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-sm text-primary">
-                ★
-              </div>
-              <div>
-                <h3 className="font-medium text-foreground">{e.name}</h3>
-                <p className="mt-0.5 text-sm text-muted-foreground">{e.issuer}</p>
-              </div>
+      <Section id="education" index="06" title="Education">
+        <div className="rounded-lg border border-border bg-surface/40 p-6 md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-lg text-primary">
+              🎓
             </div>
-          ))}
+            <div>
+              <h3 className="font-display text-2xl font-semibold text-foreground">
+                Mapúa University
+              </h3>
+              <p className="mt-1 text-base text-foreground/80">
+                Bachelor of Science in Information Technology
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Specializing in Application Development
+              </p>
+              <p className="mt-3 font-mono text-xs text-muted-foreground">
+                1191 Pablo Ocampo Sr. Extension, Brgy. Sta. Cruz, Makati City
+              </p>
+            </div>
+          </div>
         </div>
       </Section>
 
