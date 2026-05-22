@@ -19,10 +19,37 @@ type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 const NAV = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "stack", label: "Stack" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
+];
+
+// Tech logos via simple-icons CDN (returns SVG, brand colors)
+const LOGOS = [
+  { name: "Node.js", slug: "nodedotjs" },
+  { name: "React", slug: "react" },
+  { name: "Vue.js", slug: "vuedotjs" },
+  { name: "Angular", slug: "angular" },
+  { name: "React Native", slug: "react" },
+  { name: "Flutter", slug: "flutter" },
+  { name: "JavaScript", slug: "javascript" },
+  { name: "TypeScript", slug: "typescript" },
+  { name: "Python", slug: "python" },
+  { name: "PHP", slug: "php" },
+  { name: "Express", slug: "express" },
+  { name: "MongoDB", slug: "mongodb" },
+  { name: "MySQL", slug: "mysql" },
+  { name: "Supabase", slug: "supabase" },
+  { name: "AWS", slug: "amazonwebservices" },
+  { name: "Azure", slug: "microsoftazure" },
+  { name: "Docker", slug: "docker" },
+  { name: "Git", slug: "git" },
+  { name: "GitHub", slug: "github" },
+  { name: "HTML5", slug: "html5" },
+  { name: "CSS3", slug: "css3" },
+  { name: "Vite", slug: "vite" },
 ];
 
 const SKILLS: Record<string, string[]> = {
@@ -248,28 +275,30 @@ function Portfolio() {
           </div>
 
           <div className="relative">
-            <div className="relative rounded-lg border border-border bg-surface/80 p-4 font-mono text-xs shadow-glow">
-              <div className="mb-3 flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                <span className="h-3 w-3 rounded-full bg-primary/70" />
-                <span className="ml-3 text-muted-foreground">~/about.json</span>
+            {/* Photo placeholder — polaroid style */}
+            <div className="relative mx-auto w-fit rotate-2 rounded-md border border-border bg-surface p-3 shadow-pop transition-transform hover:rotate-0">
+              <div className="flex h-72 w-64 items-center justify-center overflow-hidden rounded-sm bg-gradient-to-br from-accent/40 to-primary/20 md:h-80 md:w-72">
+                {/* Replace src below with your photo */}
+                <img
+                  src="/me.jpg"
+                  alt="Gilbert Ranchez Jr."
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+                <div className="absolute flex flex-col items-center gap-2 text-center font-mono text-xs text-muted-foreground">
+                  <span className="text-4xl">📸</span>
+                  <span>drop your photo at</span>
+                  <code className="rounded bg-background/80 px-2 py-0.5 text-foreground">public/me.jpg</code>
+                </div>
               </div>
-              <pre className="overflow-x-auto leading-relaxed text-muted-foreground">
-{`{
-  `}<span className="text-primary">"name"</span>{`: `}<span className="text-foreground">"Gilbert Ranchez Jr."</span>{`,
-  `}<span className="text-primary">"role"</span>{`: `}<span className="text-foreground">"Full Stack Developer"</span>{`,
-  `}<span className="text-primary">"focus"</span>{`: [
-    `}<span className="text-foreground">"Backend"</span>{`,
-    `}<span className="text-foreground">"Full Stack"</span>{`,
-    `}<span className="text-foreground">"Cloud"</span>{`,
-    `}<span className="text-foreground">"Mobile"</span>{`
-  ],
-  `}<span className="text-primary">"stack"</span>{`: `}<span className="text-foreground">"MERN, Vue, RN, Flutter"</span>{`,
-  `}<span className="text-primary">"location"</span>{`: `}<span className="text-foreground">"Muntinlupa, PH"</span>{`,
-  `}<span className="text-primary">"status"</span>{`: `}<span className="text-foreground">"open_to_work"</span>{`
-}`}
-              </pre>
+              <p className="mt-3 text-center font-display text-sm text-foreground">
+                Gilbert — fresh grad, 2026 ✨
+              </p>
+            </div>
+            <div className="absolute -right-4 -top-4 rotate-12 rounded-full border border-border bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-foreground shadow-pop-sm">
+              hire me!
             </div>
           </div>
         </div>
@@ -320,8 +349,37 @@ function Portfolio() {
         </div>
       </Section>
 
+      {/* Tech Stack — Logos marquee */}
+      <Section id="stack" index="03" title="Tech I use">
+        <p className="mb-8 max-w-2xl text-muted-foreground">
+          A living wall of the languages, frameworks, and tools I actually reach for. Hover any
+          logo to see what it is — they slide on their own, but you can hover to pause.
+        </p>
+        <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-pop">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface to-transparent" />
+          <div className="flex w-max animate-marquee gap-6 group-hover:[animation-play-state:paused]">
+            {[...LOGOS, ...LOGOS].map((logo, i) => (
+              <div
+                key={`${logo.slug}-${i}`}
+                title={logo.name}
+                className="group/logo flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background p-3 transition-transform hover:-translate-y-1 hover:shadow-pop-sm"
+              >
+                <img
+                  src={`https://cdn.simpleicons.org/${logo.slug}`}
+                  alt={logo.name}
+                  className="h-10 w-10 transition-transform group-hover/logo:scale-110"
+                  loading="lazy"
+                />
+                <span className="font-mono text-[10px] text-muted-foreground">{logo.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       {/* Experience */}
-      <Section id="experience" index="03" title="Experience">
+      <Section id="experience" index="04" title="Experience">
         <div className="relative border-l border-border pl-6 md:pl-10">
           <div className="absolute -left-1.5 top-2 h-3 w-3 rounded-full bg-primary shadow-glow" />
           <div className="rounded-lg border border-border bg-surface/40 p-6 md:p-8">
@@ -354,7 +412,7 @@ function Portfolio() {
       </Section>
 
       {/* Projects */}
-      <Section id="projects" index="04" title="Projects">
+      <Section id="projects" index="05" title="Projects">
         {/* Project filter sub-nav */}
         <div className="mb-8 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 p-2">
           <span className="px-2 font-mono text-xs text-muted-foreground">
@@ -428,7 +486,7 @@ function Portfolio() {
       </Section>
 
       {/* Education */}
-      <Section id="education" index="05" title="Education & Certificates">
+      <Section id="education" index="06" title="Education & Certificates">
         <div className="grid gap-4 md:grid-cols-2">
           {EDUCATION.map((e) => (
             <div
@@ -448,7 +506,7 @@ function Portfolio() {
       </Section>
 
       {/* Contact */}
-      <Section id="contact" index="06" title="Get in touch">
+      <Section id="contact" index="07" title="Get in touch">
         <div className="rounded-2xl border border-border bg-surface/60 p-8 md:p-12">
           <h2 className="font-display text-4xl font-semibold md:text-5xl">
             Let's build <span className="text-primary text-glow">something</span>.
