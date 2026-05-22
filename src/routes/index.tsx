@@ -412,7 +412,7 @@ function Portfolio() {
       </Section>
 
       {/* Projects */}
-      <Section id="projects" index="04" title="Projects">
+      <Section id="projects" index="05" title="Projects">
         {/* Project filter sub-nav */}
         <div className="mb-8 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface/40 p-2">
           <span className="px-2 font-mono text-xs text-muted-foreground">
@@ -486,7 +486,7 @@ function Portfolio() {
       </Section>
 
       {/* Education */}
-      <Section id="education" index="05" title="Education & Certificates">
+      <Section id="education" index="06" title="Education & Certificates">
         <div className="grid gap-4 md:grid-cols-2">
           {EDUCATION.map((e) => (
             <div
@@ -506,7 +506,7 @@ function Portfolio() {
       </Section>
 
       {/* Contact */}
-      <Section id="contact" index="06" title="Get in touch">
+      <Section id="contact" index="07" title="Get in touch">
         <div className="rounded-2xl border border-border bg-surface/60 p-8 md:p-12">
           <h2 className="font-display text-4xl font-semibold md:text-5xl">
             Let's build <span className="text-primary text-glow">something</span>.
