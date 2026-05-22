@@ -19,10 +19,37 @@ type ProjectFilter = (typeof PROJECT_FILTERS)[number];
 const NAV = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "stack", label: "Stack" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
+];
+
+// Tech logos via simple-icons CDN (returns SVG, brand colors)
+const LOGOS = [
+  { name: "Node.js", slug: "nodedotjs" },
+  { name: "React", slug: "react" },
+  { name: "Vue.js", slug: "vuedotjs" },
+  { name: "Angular", slug: "angular" },
+  { name: "React Native", slug: "react" },
+  { name: "Flutter", slug: "flutter" },
+  { name: "JavaScript", slug: "javascript" },
+  { name: "TypeScript", slug: "typescript" },
+  { name: "Python", slug: "python" },
+  { name: "PHP", slug: "php" },
+  { name: "Express", slug: "express" },
+  { name: "MongoDB", slug: "mongodb" },
+  { name: "MySQL", slug: "mysql" },
+  { name: "Supabase", slug: "supabase" },
+  { name: "AWS", slug: "amazonwebservices" },
+  { name: "Azure", slug: "microsoftazure" },
+  { name: "Docker", slug: "docker" },
+  { name: "Git", slug: "git" },
+  { name: "GitHub", slug: "github" },
+  { name: "HTML5", slug: "html5" },
+  { name: "CSS3", slug: "css3" },
+  { name: "Vite", slug: "vite" },
 ];
 
 const SKILLS: Record<string, string[]> = {
