@@ -248,28 +248,30 @@ function Portfolio() {
           </div>
 
           <div className="relative">
-            <div className="relative rounded-lg border border-border bg-surface/80 p-4 font-mono text-xs shadow-glow">
-              <div className="mb-3 flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                <span className="h-3 w-3 rounded-full bg-primary/70" />
-                <span className="ml-3 text-muted-foreground">~/about.json</span>
+            {/* Photo placeholder — polaroid style */}
+            <div className="relative mx-auto w-fit rotate-2 rounded-md border border-border bg-surface p-3 shadow-pop transition-transform hover:rotate-0">
+              <div className="flex h-72 w-64 items-center justify-center overflow-hidden rounded-sm bg-gradient-to-br from-accent/40 to-primary/20 md:h-80 md:w-72">
+                {/* Replace src below with your photo */}
+                <img
+                  src="/me.jpg"
+                  alt="Gilbert Ranchez Jr."
+                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+                <div className="absolute flex flex-col items-center gap-2 text-center font-mono text-xs text-muted-foreground">
+                  <span className="text-4xl">📸</span>
+                  <span>drop your photo at</span>
+                  <code className="rounded bg-background/80 px-2 py-0.5 text-foreground">public/me.jpg</code>
+                </div>
               </div>
-              <pre className="overflow-x-auto leading-relaxed text-muted-foreground">
-{`{
-  `}<span className="text-primary">"name"</span>{`: `}<span className="text-foreground">"Gilbert Ranchez Jr."</span>{`,
-  `}<span className="text-primary">"role"</span>{`: `}<span className="text-foreground">"Full Stack Developer"</span>{`,
-  `}<span className="text-primary">"focus"</span>{`: [
-    `}<span className="text-foreground">"Backend"</span>{`,
-    `}<span className="text-foreground">"Full Stack"</span>{`,
-    `}<span className="text-foreground">"Cloud"</span>{`,
-    `}<span className="text-foreground">"Mobile"</span>{`
-  ],
-  `}<span className="text-primary">"stack"</span>{`: `}<span className="text-foreground">"MERN, Vue, RN, Flutter"</span>{`,
-  `}<span className="text-primary">"location"</span>{`: `}<span className="text-foreground">"Muntinlupa, PH"</span>{`,
-  `}<span className="text-primary">"status"</span>{`: `}<span className="text-foreground">"open_to_work"</span>{`
-}`}
-              </pre>
+              <p className="mt-3 text-center font-display text-sm text-foreground">
+                Gilbert — fresh grad, 2026 ✨
+              </p>
+            </div>
+            <div className="absolute -right-4 -top-4 rotate-12 rounded-full border border-border bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-foreground shadow-pop-sm">
+              hire me!
             </div>
           </div>
         </div>
