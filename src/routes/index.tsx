@@ -287,9 +287,6 @@ function Portfolio() {
                   <code className="rounded bg-background/80 px-2 py-0.5 text-foreground">public/me.jpg</code>
                 </div>
               </div>
-              <p className="mt-3 text-center font-display text-sm text-foreground">
-                Gilbert — fresh grad, 2026 ✨
-              </p>
             </div>
             <div className="absolute -right-4 -top-4 rotate-12 rounded-full border border-border bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-foreground shadow-pop-sm">
               hire me!
