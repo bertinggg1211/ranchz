@@ -480,9 +480,12 @@ function Portfolio() {
       <Section id="education" index="06" title="Education">
         <div className="rounded-lg border border-border bg-surface/40 p-6 md:p-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-lg text-primary">
-              🎓
-            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/thumb/2/2c/Mapua_University_seal.svg/200px-Mapua_University_seal.svg.png"
+              alt="Mapúa University seal"
+              className="h-16 w-16 shrink-0 object-contain"
+              loading="lazy"
+            />
             <div>
               <h3 className="font-display text-2xl font-semibold text-foreground">
                 Mapúa University
