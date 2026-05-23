@@ -265,12 +265,6 @@ function Portfolio() {
               >
                 ./view-projects
               </a>
-              <a
-                href="#contact"
-                className="rounded-md border border-border bg-surface/60 px-5 py-3 font-mono text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
-              >
-                cat contact.md
-              </a>
             </div>
           </div>
 
