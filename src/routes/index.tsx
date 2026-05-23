@@ -265,12 +265,6 @@ function Portfolio() {
               >
                 ./view-projects
               </a>
-              <a
-                href="#contact"
-                className="rounded-md border border-border bg-surface/60 px-5 py-3 font-mono text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
-              >
-                cat contact.md
-              </a>
             </div>
           </div>
 
@@ -293,9 +287,6 @@ function Portfolio() {
                   <code className="rounded bg-background/80 px-2 py-0.5 text-foreground">public/me.jpg</code>
                 </div>
               </div>
-              <p className="mt-3 text-center font-display text-sm text-foreground">
-                Gilbert — fresh grad, 2026 ✨
-              </p>
             </div>
             <div className="absolute -right-4 -top-4 rotate-12 rounded-full border border-border bg-accent px-3 py-1 font-mono text-xs font-bold text-accent-foreground shadow-pop-sm">
               hire me!
@@ -489,9 +480,12 @@ function Portfolio() {
       <Section id="education" index="06" title="Education">
         <div className="rounded-lg border border-border bg-surface/40 p-6 md:p-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 font-mono text-lg text-primary">
-              🎓
-            </div>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/en/thumb/2/2c/Mapua_University_seal.svg/200px-Mapua_University_seal.svg.png"
+              alt="Mapúa University seal"
+              className="h-16 w-16 shrink-0 object-contain"
+              loading="lazy"
+            />
             <div>
               <h3 className="font-display text-2xl font-semibold text-foreground">
                 Mapúa University
